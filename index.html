@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时空调理日志 - 养生压力测试✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", "Ma Shan Zheng", cursive;
+        }
+
+        body {
+            background: linear-gradient(120deg, #f8f5f0, #fef7ec);
+            color: #332718;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d9b38c' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(139, 90, 43, 0.12);
+            margin-bottom: 20px;
+            border: 2px solid #f0e6d6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #d81b60, #8b5a2b, #d9b38c);
+        }
+
+        .intro {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            border-left: 4px solid #d81b60;
+            padding: 20px;
+            background: rgba(255, 248, 240, 0.8);
+            border-radius: 12px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card {
+            display: none;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed #f0e6d6;
+            padding-bottom: 20px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card.active {
+            display: block;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .question-badge {
+            background: #d81b60;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(216, 27, 96, 0.3);
+        }
+
+        .question-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #8b5a2b;
+            margin: 0;
+        }
+
+        .question-desc {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #5a432e;
+            background: rgba(240, 230, 214, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .options {
+            list-style: none;
+            margin-top: 20px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-item {
+            background: linear-gradient(135deg, #faf6f0, #fff);
+            border-radius: 15px;
+            padding: 16px 20px;
+            margin-bottom: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid #f0e6d6;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(217, 179, 140, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .option-item:hover {
+            background: linear-gradient(135deg, #f0e6d6, #fff);
+            border-color: #d9b38c;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(139, 90, 43, 0.1);
+        }
+
+        .option-item:hover::before {
+            left: 100%;
+        }
+
+        .option-item.correct {
+            background: linear-gradient(135deg, #e8f5e9, #f0fff4);
+            border-color: #4caf50;
+        }
+
+        .option-item.wrong {
+            background: linear-gradient(135deg, #ffebee, #fff0f0);
+            border-color: #f44336;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 15px;
+            display: none;
+            animation: popIn 0.3s ease;
+            font-weight: 500;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .feedback.positive {
+            background: linear-gradient(135deg, #e8f5e9, #f0fff4);
+            color: #2e7d32;
+            border: 2px solid #c8e6c9;
+        }
+
+        .feedback.negative {
+            background: linear-gradient(135deg, #ffebee, #fff0f0);
+            color: #c62828;
+            border: 2px solid #ffcdd2;
+        }
+
+        .元气-panel {
+            position: sticky;
+            top: 10px;
+            background: linear-gradient(135deg, #fff, #faf6f0);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(139, 90, 43, 0.08);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #f0e6d6;
+            z-index: 10;
+        }
+
+        /* 修改元气值容器样式 - 左侧显示文字+数字 */
+        .元气-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .元气-label {
+            font-size: 18px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .元气-label::before {
+            content: "🔮";
+            font-size: 20px;
+        }
+
+        .元气-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #d81b60;
+            text-shadow: 0 2px 4px rgba(216, 27, 96, 0.2);
+            background: linear-gradient(90deg, #d81b60, #ec407a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Logo样式 */
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px; /* 可根据需要调整 */
+            width: auto;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #8b5a2b, #6d4c41);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            display: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 4px 8px rgba(139, 90, 43, 0.2);
+        }
+
+        .btn-next:hover {
+            background: linear-gradient(135deg, #6d4c41, #5d4037);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(139, 90, 43, 0.3);
+        }
+
+        .btn-next::after {
+            content: " →";
+            font-size: 18px;
+        }
+
+        .failure-modal, .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #fff, #faf6f0);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            border: 4px solid #f0e6d6;
+            box-shadow: 0 10px 30px rgba(139, 90, 43, 0.3);
+            animation: modalPop 0.5s ease;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #f0e6d6;
+        }
+
+        .modal-title {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #d81b60;
+            text-shadow: 0 2px 4px rgba(216, 27, 96, 0.1);
+        }
+
+        .modal-text {
+            font-size: 17px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #5a432e;
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #d81b60, #ec407a);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(216, 27, 96, 0.2);
+        }
+
+        .btn-restart:hover {
+            background: linear-gradient(135deg, #c2185b, #d81b60);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(216, 27, 96, 0.3);
+        }
+
+        /* 趣味装饰元素 */
+        .decor {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .decor1 {
+            top: 10px;
+            right: 20px;
+            transform: rotate(15deg);
+        }
+
+        .decor2 {
+            bottom: 10px;
+            left: 20px;
+            transform: rotate(-10deg);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+            .question-title {
+                font-size: 18px;
+            }
+            .question-desc {
+                font-size: 15px;
+                padding: 12px;
+            }
+            .option-item {
+                padding: 14px 16px;
+                font-size: 15px;
+            }
+            .元气-value {
+                font-size: 26px;
+            }
+            .logo-img {
+                height: 40px; /* 移动端缩小logo */
+            }
+            .modal-content {
+                padding: 30px 20px;
+            }
+            .modal-img {
+                max-height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 修改元气面板：左侧显示元气值+数字，右侧添加logo -->
+    <div class="元气-panel">
+        <div class="元气-container">
+            <div class="元气-label">当前元气值：</div>
+            <div class="元气-value" id="vitality">3</div>
+        </div>
+        <div class="logo-container">
+            <!-- Logo图片名补充.jpg后缀 -->
+            <img src="1212121212121.png" alt="Logo" class="logo-img" id="logoImage">
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 趣味装饰 -->
+        <div class="decor decor1">🍵</div>
+        <div class="decor decor2">🏮</div>
+
+        <div class="intro" id="intro-text">
+            宿主，你好。欢迎登录「时空调理日志」。即将对你的养生知识进行压力测试。你的初始元气值为3，请谨慎作答。终极指南，等待解锁。现在，试炼开始——
+        </div>
+
+        <!-- 第1关（正确答案：B） -->
+        <div class="question-card" id="q1">
+            <div class="question-header">
+                <div class="question-badge">1</div>
+                <div class="question-title">温酒炉的脾气</div>
+            </div>
+            <div class="question-desc">洛阳博物院的镂空花边铜温酒炉，正在用文火慢温一杯“五红暖宫”。它最喜欢你下列哪种行为？</div>
+            <ul class="options">
+                <li class="option-item" data-value="-3" data-feedback="暴躁！文火慢炖才是精髓！元气值-3">A. 嫌慢，把火开到最大 🔥</li>
+                <li class="option-item" data-value="0" data-feedback="正确！你懂“温通”的浪漫。" data-is-correct="true">B. 耐心等待，让温暖均匀渗透</li>
+                <li class="option-item" data-value="-3" data-feedback="凉凉！暖宫变冷宫，炉子都心寒了。元气值-3">C. 关火，直接喝凉的</li>
+                <li class="option-item" data-value="-3" data-feedback="逆天！系统警告：此操作可能导致文物“心肺骤停”。元气值-3">D. 往炉子里加冰块</li>
+            </ul>
+            <div class="feedback" id="feedback1"></div>
+            <button class="btn-next" id="next1" onclick="nextQuestion(1)">下一关</button>
+        </div>
+
+        <!-- 第2关（正确答案：C） -->
+        <div class="question-card" id="q2">
+            <div class="question-header">
+                <div class="question-badge">2</div>
+                <div class="question-title">陶鬲的选择题</div>
+            </div>
+            <div class="question-desc">陶鬲大哥三足鼎立，就为稳住局面慢煮粥。今天要煮“五黄补气”小米，它希望你添加什么？</div>
+            <ul class="options">
+                <li class="option-item" data-value="-3" data-feedback="陶鬲喷火：我是养生炊具，不是饮料机！元气值-3">A. 一瓶冰可乐，中西合璧</li>
+                <li class="option-item" data-value="-3" data-feedback="陶鬲呛到咳嗽：咳咳…我是正经炊具！元气值-3">B. 一把辣椒，提神醒脑</li>
+                <li class="option-item" data-value="0" data-feedback="绝配！黄色联盟，健脾养胃能量加满。" data-is-correct="true">C. 几块南瓜，同色系加成</li>
+                <li class="option-item" data-value="-3" data-feedback="陶鬲嫌弃：本座只烹新鲜精华！元气值-3">D. 昨晚的剩饭，一起解决</li>
+            </ul>
+            <div class="feedback" id="feedback2"></div>
+            <button class="btn-next" id="next2" onclick="nextQuestion(2)">下一关</button>
+        </div>
+
+        <!-- 第3关（正确答案：D） -->
+        <div class="question-card" id="q3">
+            <div class="question-header">
+                <div class="question-badge">3</div>
+                <div class="question-title">陶甑的哲学</div>
+            </div>
+            <div class="question-desc">陶甑说：“我的蒸汽，上蒸下润，滋养透彻。”这映射了“五黑养颜圆炖炖”对头发的哪种理想养护？</div>
+            <ul class="options">
+                <li class="option-item" data-value="-1" data-feedback="错！这是魔法，不是养生。元气值-1">A. 快速染色，一夜变黑</li>
+                <li class="option-item" data-value="-1" data-feedback="系统：检测到作弊行为！元气值-1">B. 戴一顶假发，立竿见影</li>
+                <li class="option-item" data-value="-1" data-feedback="蛮力无效，方向错了！元气值-1">C. 多梳头一百下</li>
+                <li class="option-item" data-value="0" data-feedback="正确！蒸汽般温和，滋养才到位。" data-is-correct="true">D. 从发根到发梢，温和渗透，由内而外养出光泽</li>
+            </ul>
+            <div class="feedback" id="feedback3"></div>
+            <button class="btn-next" id="next3" onclick="nextQuestion(3)">下一关</button>
+        </div>
+
+        <!-- 第4关（正确答案：B） -->
+        <div class="question-card" id="q4">
+            <div class="question-header">
+                <div class="question-badge">4</div>
+                <div class="question-title">陶鬲的妙用</div>
+            </div>
+            <div class="question-desc">洛阳博物院的“陶鬲”（三足炊具）堪称古代慢煮神器。用它来小火慢炖“五黄补气圆炖炖”中的小米，主要是为了？</div>
+            <ul class="options">
+                <li class="option-item" data-value="-1" data-feedback="脑洞过大！元气值-1">A. 把小米炖成“小米手机”</li>
+                <li class="option-item" data-value="0" data-feedback="正确！慢炖才能激发谷物精华。" data-is-correct="true">B. 最大程度激发谷物的养胃能量</li>
+                <li class="option-item" data-value="-1" data-feedback="造型控？元气值-1">C. 让炖奶拥有“三足鼎立”的造型</li>
+                <li class="option-item" data-value="-1" data-feedback="古人表示：我不！元气值-1">D. 方便古人一边煮一边踢足球</li>
+            </ul>
+            <div class="feedback" id="feedback4"></div>
+            <button class="btn-next" id="next4" onclick="nextQuestion(4)">下一关</button>
+        </div>
+
+        <!-- 第5关（正确答案改为A选项） -->
+        <div class="question-card" id="q5">
+            <div class="question-header">
+                <div class="question-badge">5</div>
+                <div class="question-title">药王的叩问</div>
+            </div>
+            <div class="question-desc">你带着“圆炖炖”穿越见了药王孙思邈。他夸你“治未病”做得好，但指出你一个致命问题。猜猜是啥？</div>
+            <ul class="options">
+                <li class="option-item" data-value="0" data-feedback="药王摇头：“事后补救，岂是‘治未病’？这正是我指出的致命习惯！”" data-is-correct="true">A. 把“五黑养颜”当熬夜后悔药，天天喝</li>
+                <li class="option-item" data-value="-1" data-feedback="药王扶额：“养生重在践行，非收集癖也！但这不是致命习惯。”元气值-1">B. 试图收集所有文物小卡</li>
+                <li class="option-item" data-value="-1" data-feedback="药王点赞：“善！规律乃养生之基。但这不是我指出的问题。”元气值-1">C. 每天按时喝“五黄补气”当早餐</li>
+                <li class="option-item" data-value="-1" data-feedback="药王抚须：“仁爱之心，亦能养己。但这不是致命习惯。”元气值-1">D. 把“五红暖宫”分享给闺蜜</li>
+            </ul>
+            <div class="feedback" id="feedback5"></div>
+            <button class="btn-next" id="next5" onclick="nextQuestion(5)">下一关</button>
+        </div>
+
+        <!-- 第6关（正确答案：B） -->
+        <div class="question-card" id="q6">
+            <div class="question-header">
+                <div class="question-badge">6</div>
+                <div class="question-title">五色迷阵</div>
+            </div>
+            <div class="question-desc">古人云“五色入五脏”。如果你面色萎黄、消化不良，根据这套理论，首当其冲该调理哪？</div>
+            <ul class="options">
+                <li class="option-item" data-value="-1" data-feedback="方向错了，面色黄首先找脾！元气值-1">A. 心脏（红色）</li>
+                <li class="option-item" data-value="0" data-feedback="正确！黄色食物如小米南瓜，正是健脾主力。" data-is-correct="true">B. 脾胃（黄色）</li>
+                <li class="option-item" data-value="-1" data-feedback="关系较远，肾虚多伴腰膝酸软。元气值-1">C. 肾脏（黑色）</li>
+                <li class="option-item" data-value="-1" data-feedback="不对症，那是针对咳喘皮肤问题。元气值-1">D. 肺腑（白色）</li>
+            </ul>
+            <div class="feedback" id="feedback6"></div>
+            <button class="btn-next" id="next6" onclick="nextQuestion(6)">下一关</button>
+        </div>
+
+        <!-- 第7关（正确答案：D） -->
+        <div class="question-card" id="q7">
+            <div class="question-header">
+                <div class="question-badge">7</div>
+                <div class="question-title">火候的禅意</div>
+            </div>
+            <div class="question-desc">铜温酒炉的文火，陶鬲的慢火，共同诠释了养生中一种反对什么、倡导什么的态度？</div>
+            <ul class="options">
+                <li class="option-item" data-value="-1" data-feedback="片面了。元气值-1">A. 反对花里胡哨，倡导极简主义</li>
+                <li class="option-item" data-value="-1" data-feedback="错了，“圆炖炖”正是古今结合。元气值-1">B. 反对科技产品，倡导返璞归真</li>
+                <li class="option-item" data-value="-1" data-feedback="大错！牵手俑第一个不答应。元气值-1">C. 反对与人分享，倡导独自美丽</li>
+                <li class="option-item" data-value="0" data-feedback="精髓！养生快不得，就像炖奶急不来。" data-is-correct="true">D. 反对急功近利，倡导细水长流</li>
+            </ul>
+            <div class="feedback" id="feedback7"></div>
+            <button class="btn-next" id="next7" onclick="nextQuestion(7)">下一关</button>
+        </div>
+
+        <!-- 第8关（正确答案：B） -->
+        <div class="question-card" id="q8">
+            <div class="question-header">
+                <div class="question-badge">8</div>
+                <div class="question-title">隐藏彩蛋关</div>
+            </div>
+            <div class="question-desc">（本题无提示）古人养生也玩“梗”，《养生主》里“吾生也有涯，而知也无涯”的下一句是？</div>
+            <ul class="options">
+                <li class="option-item" data-value="-1" data-feedback="鸡汤味对了，原文不是。元气值-1">A. 好好学习，天天向上</li>
+                <li class="option-item" data-value="+1" data-feedback="彩蛋触发！你能get古人的幽默与清醒，额外恢复1点元气值！" data-is-correct="true">B. 以有涯随无涯，殆已！</li>
+                <li class="option-item" data-value="0" data-feedback="现代改编，非原文。">C. 生命不息，奋斗不止</li>
+                <li class="option-item" data-value="0" data-feedback="超时空共鸣，但非庄子本意。">D. 我选择躺平</li>
+            </ul>
+            <div class="feedback" id="feedback8"></div>
+            <button class="btn-next" id="next8" onclick="nextQuestion(8)">下一关</button>
+        </div>
+
+        <!-- 第9关（正确答案：C） -->
+        <div class="question-card" id="q9">
+            <div class="question-header">
+                <div class="question-badge">9</div>
+                <div class="question-title">牵手俑的启示</div>
+            </div>
+            <div class="question-desc">北魏牵手女陶俑的造型，体现了养生中哪一重要理念？</div>
+            <ul class="options">
+                <li class="option-item" data-value="-1" data-feedback="养生需要互动，不是独善其身！元气值-1">A. 独自养生，不问世事</li>
+                <li class="option-item" data-value="-1" data-feedback="过度社交反而耗气！元气值-1">B. 广交朋友，频繁聚会</li>
+                <li class="option-item" data-value="0" data-feedback="正确！陪伴是最好的养生。" data-is-correct="true">C. 温暖陪伴，共享健康</li>
+                <li class="option-item" data-value="-1" data-feedback="忽略人文关怀，养生不完整！元气值-1">D. 只重食补，不顾情感</li>
+            </ul>
+            <div class="feedback" id="feedback9"></div>
+            <button class="btn-next" id="next9" onclick="nextQuestion(9)">下一关</button>
+        </div>
+
+        <!-- 第10关（正确答案：D） -->
+        <div class="question-card" id="q10">
+            <div class="question-header">
+                <div class="question-badge">10</div>
+                <div class="question-title">圆炖炖的终极奥义</div>
+            </div>
+            <div class="question-desc">“圆炖炖”结合古法养生与现代科技，其核心价值是？</div>
+            <ul class="options">
+                <li class="option-item" data-value="-1" data-feedback="只重形式，忽略本质！元气值-1">A. 外观精美，适合打卡拍照</li>
+                <li class="option-item" data-value="-1" data-feedback="过度追求科技，偏离养生本质！元气值-1">B. 功能越多越好，科技感拉满</li>
+                <li class="option-item" data-value="-1" data-feedback="效果虽快但不持久！元气值-1">C. 快速见效，立竿见影</li>
+                <li class="option-item" data-value="0" data-feedback="正确！这才是圆炖炖的终极奥义。" data-is-correct="true">D. 以温暖陪伴为核心，让养生融入日常</li>
+            </ul>
+            <div class="feedback" id="feedback10"></div>
+            <button class="btn-next" id="next10" onclick="showSuccessResult()">查看最终结果</button>
+        </div>
+    </div>
+
+    <!-- 失败结局弹窗 -->
+    <div class="failure-modal" id="failureModal">
+        <div class="modal-content">
+            <img src="" alt="结局图片" class="modal-img" id="failureImg">
+            <div class="modal-title" id="failureTitle">💀 闯关失败</div>
+            <div class="modal-text" id="failureText"></div>
+            <button class="btn-restart" onclick="restartGame()">重新挑战</button>
+        </div>
+    </div>
+
+    <!-- 成功结局弹窗 -->
+    <div class="success-modal" id="successModal">
+        <div class="modal-content">
+            <img src="" alt="结局图片" class="modal-img" id="successImg">
+            <div class="modal-title" id="successTitle">🏆 闯关成功</div>
+            <div class="modal-text" id="successText"></div>
+            <button class="btn-restart" onclick="restartGame()">再次挑战</button>
+        </div>
+    </div>
+
+    <script>
+        // 初始化变量
+        let currentVitality = 3;
+        let currentQuestion = 0;
+        const failureTexts = [
+            "【莽夫之殇】系统提示：宿主因过于追求‘速效’，元气暴走，调理失败。铜温酒炉对你的评价：火候尽失，徒留燥热。建议回炉重造，参悟‘文火慢炖’的真谛。‘圆炖炖’虽好，但养生是场马拉松，不是百米冲刺啊。",
+            "【偏科鬼才】系统提示：宿主的知识像陶鬲缺了一条腿，体系崩塌。你或许记住了‘五色’，但没理解‘调和’。请勿偏食，五色‘圆炖炖’也需轮流宠幸。重启系统，试试均衡之道？",
+            "【时空混乱】系统提示：宿主养生逻辑混乱，如同把北魏牵手女陶俑放进科幻片场。系统错乱，强制退出。建议理清思路：陪伴是内核，科技是手段，产品是载体。明日再战！",
+            "【心浮气躁】系统提示：宿主耐心值归零。陶甑表示：没有蒸汽的酝酿，何来精华的诞生？你的养生就像没烧开的水，永远差一口气。静下心来，从等待一杯炖奶加热开始吧。",
+            "【孤军奋战】系统提示：你忽略了‘牵手’的信号。养生不是一个人的修行，北魏牵手女陶俑为你感到一丝孤单。或许，分享一杯‘五红暖宫’，你的元气就不会耗尽得这么快。"
+        ];
+
+       // 结局图片数组 - 匹配实际文件名
+const resultImages = [
+    "6d6483814a76e7c5d9cb3b21ec54a6d1.jpg", 
+    "6d6483814a76e7c5d9cb3b21ec54a6d1.jpg", 
+    "6d6483814a76e7c5d9cb3b21ec54a6d1.jpg", 
+    "6d6483814a76e7c5d9cb3b21ec54a6d1.jpg"  
+];
+
+        // 随机获取一张图片
+        function getRandomImage() {
+            const randomIndex = Math.floor(Math.random() * resultImages.length);
+            return resultImages[randomIndex];
+        }
+
+        // 页面加载完成后显示第一题
+        window.onload = function() {
+            setTimeout(() => {
+                document.getElementById('intro-text').style.display = 'none';
+                document.getElementById('q1').classList.add('active');
+            }, 3000); // 3秒后自动进入答题
+
+            // 为所有选项添加点击事件
+            const allOptions = document.querySelectorAll('.option-item');
+            allOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // 禁用所有选项
+                    const parentOptions = this.parentElement.querySelectorAll('.option-item');
+                    parentOptions.forEach(opt => {
+                        opt.style.pointerEvents = 'none';
+                    });
+
+                    // 获取当前题目标识
+                    const qid = this.closest('.question-card').id;
+                    const qNum = qid.replace('q', '');
+                    const feedbackEl = document.getElementById('feedback' + qNum);
+
+                    // 计算元气值
+                    const value = this.getAttribute('data-value');
+                    if (value.startsWith('+')) {
+                        currentVitality += parseInt(value);
+                    } else {
+                        currentVitality += parseInt(value);
+                    }
+
+                    // 更新元气值显示
+                    document.getElementById('vitality').textContent = currentVitality;
+
+                    // 显示反馈和样式
+                    const feedbackText = this.getAttribute('data-feedback');
+                    const isCorrect = this.hasAttribute('data-is-correct');
+                    
+                    feedbackEl.textContent = feedbackText;
+                    if (isCorrect) {
+                        // 正确选项
+                        feedbackEl.className = 'feedback positive';
+                        this.className = 'option-item correct';
+                    } else {
+                        // 错误选项
+                        feedbackEl.className = 'feedback negative';
+                        this.className = 'option-item wrong';
+                    }
+                    feedbackEl.style.display = 'block';
+
+                    // 检查元气值是否归零
+                    if (currentVitality <= 0) {
+                        setTimeout(() => {
+                            showFailureResult();
+                        }, 1500);
+                        return;
+                    }
+
+                    // 显示下一题按钮
+                    document.getElementById('next' + qNum).style.display = 'block';
+                });
+            });
+        };
+
+        // 切换到下一题
+        function nextQuestion(num) {
+            // 隐藏当前题
+            document.getElementById('q' + num).classList.remove('active');
+            // 显示下一题
+            const nextNum = num + 1;
+            if (document.getElementById('q' + nextNum)) {
+                document.getElementById('q' + nextNum).classList.add('active');
+            }
+        }
+
+        // 显示失败结局（带随机图片）
+        function showFailureResult() {
+            const modal = document.getElementById('failureModal');
+            const randomIndex = Math.floor(Math.random() * failureTexts.length);
+            // 设置随机图片
+            document.getElementById('failureImg').src = getRandomImage();
+            document.getElementById('failureText').textContent = failureTexts[randomIndex];
+            modal.style.display = 'flex';
+        }
+
+        // 显示成功结局（带随机图片）
+        function showSuccessResult() {
+            const modal = document.getElementById('successModal');
+            let resultText = '';
+            let title = '';
+
+            // 设置随机图片
+            document.getElementById('successImg').src = getRandomImage();
+
+            if (currentVitality >= 5) {
+                title = '🏆 【时空调理宗师】';
+                resultText = '恭喜宿主！你以充盈的元气与清醒的智慧，完美通过试炼。你深谙文物之灵、古法之髓与科技之用。这本《圆炖炖养生秘籍》，是你“宗师”身份的证明。请带领更多人，走向知行合一的养生未来。';
+            } else if (currentVitality >= 2) {
+                title = '🏆 【暖心陪伴大使】';
+                resultText = '恭喜宿主！你深刻理解了养生的情感内核。真正的指南，不在于多深奥，而在于长久的、温暖的陪伴。从此，圆圆与炖炖就是你的数字养生搭子，让温暖随时在线。你不是一个人在战斗！';
+            } else if (currentVitality > 0) {
+                title = '🏆 【惊险过关的学徒】';
+                resultText = '宿主，你的试炼报告已生成：惊险过关！你在养生迷宫中多次碰壁，但凭借最后的坚持和一丝运气走到了终点。这说明你的养生知识尚有进步空间，但行动力值得肯定。“圆炖炖”将是你可靠的实习导师，请多多指教，每日精进！';
+            }
+
+            document.getElementById('successTitle').textContent = title;
+            document.getElementById('successText').textContent = resultText;
+            modal.style.display = 'flex';
+        }
+
+        // 重新开始游戏
+        function restartGame() {
+            // 重置元气值
+            currentVitality = 3;
+            document.getElementById('vitality').textContent = currentVitality;
+
+            // 隐藏所有弹窗
+            document.getElementById('failureModal').style.display = 'none';
+            document.getElementById('successModal').style.display = 'none';
+
+            // 重置所有题目状态
+            const allQuestions = document.querySelectorAll('.question-card');
+            allQuestions.forEach((q, index) => {
+                q.classList.remove('active');
+                // 重置选项
+                const options = q.querySelectorAll('.option-item');
+                options.forEach(opt => {
+                    opt.style.pointerEvents = 'auto';
+                    opt.className = 'option-item';
+                });
+                // 重置反馈
+                const feedback = q.querySelector('.feedback');
+                if (feedback) {
+                    feedback.style.display = 'none';
+                    feedback.textContent = '';
+                }
+                // 隐藏下一题按钮
+                const nextBtn = q.querySelector('.btn-next');
+                if (nextBtn) {
+                    nextBtn.style.display = 'none';
+                }
+                // 显示第一题
+                if (index === 0) {
+                    setTimeout(() => {
+                        q.classList.add('active');
+                    }, 500);
+                }
+            });
+
+            // 重新显示开场文字
+            document.getElementById('intro-text').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('intro-text').style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
